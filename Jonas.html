@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>😈 En liten fråga...</title>
+
+<style>
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background:linear-gradient(135deg,#111,#2b0033,#000);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.card{
+  max-width:520px;
+  width:92%;
+  background:#111;
+  color:white;
+  border-radius:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+  padding:32px;
+  text-align:center;
+  position:relative;
+}
+
+h1{
+  margin:0 0 16px;
+  font-size:30px;
+  color:#ff4dc4;
+}
+
+.big{
+  font-size:20px;
+  background:rgba(255,0,150,0.1);
+  padding:16px;
+  border-radius:16px;
+  margin-bottom:20px;
+}
+
+button{
+  border:0;
+  border-radius:18px;
+  padding:16px 24px;
+  font-size:18px;
+  cursor:pointer;
+  transition:all 0.25s ease;
+}
+
+.primary{
+  background:#ff2fa0;
+  color:white;
+  font-size:22px;
+  padding:18px 30px;
+  box-shadow:0 10px 30px rgba(255,0,150,0.4);
+}
+
+.primary:hover{
+  transform:scale(1.05);
+}
+
+.no{
+  background:#333;
+  color:white;
+  position:absolute;
+}
+
+.hidden{
+  display:none;
+}
+
+#celebrate{
+  font-size:26px;
+  color:#ff4dc4;
+  animation:pop 0.6s ease infinite alternate;
+}
+
+@keyframes pop{
+  from{ transform:scale(1);}
+  to{ transform:scale(1.05);}
+}
+
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:hotpink;
+  top:-10px;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page1">
+  <h1>Hej Jonas din snygging 😏🔥</h1>
+  <div class="big">
+    Jag har en lite personlig fråga till dig...
+  </div>
+  <p>Lovar att den är spännande 👀</p>
+  <button class="primary" onclick="goNext()">Tryck här för att fortsätta.. 😈</button>
+</div>
+
+
+<div class="card hidden" id="page2">
+  <h1>Okej… 👀</h1>
+  <div class="big">
+    Jag undrar om jag får goona dig medans jag trycker dig i prutten? 😏🔥
+  </div>
+
+  <button class="primary" onclick="celebrate()">JAA! 😈🔥</button>
+  <button class="no" id="noBtn">Nej</button>
+</div>
+
+
+<div class="card hidden" id="page3">
+  <h1 id="celebrate">Mmmmhh 😏🔥</h1>
+  <p>
+    Jag visste att du skulle svara JA!<br><br>
+    Du och jag.<br>
+    Längtar tills jag får töja din fisring med min hårda kuk... 😈💜🔥<br><br>
+    Längtar redan…
+  </p>
+</div>
+
+
+<script>
+function goNext(){
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  moveButton();
+  setInterval(moveButton,500);
+}
+
+const noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function celebrate(){
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+  createConfetti();
+}
+
+function createConfetti(){
+  for(let i=0;i<80;i++){
+    const conf = document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.left = Math.random()*100+"vw";
+    conf.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    conf.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(conf);
+  }
+}
+</script>
+
+</body>
+</html>
